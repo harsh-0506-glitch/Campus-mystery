@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Mystery is an interactive campus investigation and deduction platform.">
+  <title>Campus Mystery | Investigation &amp; Case Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" data-go="home" aria-label="Campus Mystery home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+          <path d="M11 8v6"></path>
+          <path d="M8 11h6"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">CAMPUS <b>MYSTERY</b></span>
+        <small>CASE MANAGEMENT SYSTEM</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-link" data-view="investigation" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span>Investigation</span>
+      </button>
+      <button class="nav-link" data-view="suspects" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>Suspects</span>
+      </button>
+      <button class="nav-link" data-view="evidence" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>Evidence Files</span>
+      </button>
+      <button class="nav-link" data-view="board" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="12" cy="18" r="3"></circle><path d="M8.5 7.5 10.8 15.3"></path><path d="M15.5 7.5 13.2 15.3"></path><path d="M9 6h6"></path></svg>
+        <span>Case Board</span>
+      </button>
+      <button class="nav-link" data-view="final" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span>Final Report</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="top-status" id="topStatusPill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>CASE #001 · ONLINE</span>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== VIEW 1: OVERVIEW / LANDING DASHBOARD ==================== -->
+    <section class="view active" id="home" aria-labelledby="homeHeroTitle">
+      <!-- Subtle Illustrated Campus Blueprint & Investigation Room Backdrop -->
+      <div class="room-backdrop" aria-hidden="true">
+        <svg class="campus-blueprint" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" stroke="rgba(214, 181, 109, 0.05)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="bpFade" cx="55%" cy="42%" r="60%">
+              <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="bpMask">
+              <rect width="1200" height="620" fill="url(#bpFade)"/>
+            </mask>
+          </defs>
+          <g mask="url(#bpMask)">
+            <rect width="1200" height="620" fill="url(#bpGrid)"/>
+            <!-- Architectural Campus Grounds & Pathways -->
+            <rect x="90" y="80" width="240" height="150" rx="6" stroke="rgba(166, 174, 192, 0.14)" stroke-width="1.2"/>
+            <rect x="115" y="105" width="90" height="55" stroke="rgba(214, 181, 109, 0.16)" stroke-width="1"/>
+            <rect x="420" y="65" width="310" height="195" rx="6" stroke="rgba(214, 181, 109, 0.18)" stroke-width="1.2"/>
+            <rect x="445" y="95" width="120" height="75" stroke="rgba(166, 174, 192, 0.12)" stroke-width="1"/>
+            <rect x="590" y="95" width="110" height="130" stroke="rgba(166, 174, 192, 0.12)" stroke-width="1"/>
+            <rect x="820" y="110" width="270" height="175" rx="6" stroke="rgba(166, 174, 192, 0.13)" stroke-width="1.2"/>
+            <rect x="160" y="340" width="280" height="165" rx="6" stroke="rgba(166, 174, 192, 0.12)" stroke-width="1.2"/>
+            <rect x="520" y="355" width="240" height="155" rx="6" stroke="rgba(166, 174, 192, 0.13)" stroke-width="1.2"/>
+            <!-- Investigation Trajectory Lines -->
+            <path d="M 205 160 L 445 140 L 645 160 L 890 195" stroke="rgba(214, 181, 109, 0.24)" stroke-width="1.3" stroke-dasharray="5 5"/>
+            <path d="M 445 140 L 310 410 L 635 420 L 645 160" stroke="rgba(166, 174, 192, 0.16)" stroke-width="1.1" stroke-dasharray="4 6"/>
+            <!-- Sector Coordinates & Radar Rings -->
+            <circle cx="575" cy="210" r="145" stroke="rgba(214, 181, 109, 0.09)" stroke-width="1" stroke-dasharray="3 6"/>
+            <circle cx="575" cy="210" r="245" stroke="rgba(166, 174, 192, 0.06)" stroke-width="1"/>
+            <!-- Sector Pin Markers -->
+            <circle cx="205" cy="160" r="4.5" fill="rgba(214, 181, 109, 0.35)"/>
+            <circle cx="445" cy="140" r="5" fill="rgba(214, 181, 109, 0.45)"/>
+            <circle cx="645" cy="160" r="4.5" fill="rgba(214, 181, 109, 0.35)"/>
+            <circle cx="890" cy="195" r="4" fill="rgba(166, 174, 192, 0.28)"/>
+            <circle cx="310" cy="410" r="4" fill="rgba(166, 174, 192, 0.28)"/>
+            <circle cx="635" cy="420" r="4" fill="rgba(166, 174, 192, 0.28)"/>
+            <!-- Blueprint Labels -->
+            <text x="448" y="85" fill="rgba(214, 181, 109, 0.28)" font-family="monospace" font-size="10" letter-spacing="2">SECTOR 01 // EXAM OFFICE</text>
+            <text x="102" y="98" fill="rgba(166, 174, 192, 0.22)" font-family="monospace" font-size="9" letter-spacing="1.5">ADMIN &amp; EXIT GATE</text>
+            <text x="832" y="130" fill="rgba(166, 174, 192, 0.22)" font-family="monospace" font-size="9" letter-spacing="1.5">LAB 3 &amp; FACULTY</text>
+            <text x="172" y="362" fill="rgba(166, 174, 192, 0.2)" font-family="monospace" font-size="9" letter-spacing="1.5">SECURITY CORRIDOR</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="session-badge is-new" id="homeModeBadge">
+            <span class="session-dot" aria-hidden="true"></span>
+            <span id="homeModeText">NEW CASE ASSIGNMENT · UNOPENED</span>
+          </div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE CAMPUS INVESTIGATION · CASE #001</div>
+          <h1 id="homeHeroTitle">Every clue has a <em>story.</em></h1>
+          <p class="hero-text">
+            Step into the Case #001 investigation room. A confidential examination paper has vanished from
+            North Valley Institute of Technology—inspect campus sectors, question suspects, cross-check
+            official logs, and file your deduction report.
+          </p>
+          <p class="resume-hint" id="homeResumeHint">
+            New investigation ready: start at the Examination Office or sweep campus sectors to secure your first lead.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-cta-hero" id="beginBtn" type="button">
+              <span class="cta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="11.5" cy="14.5" r="2.5"></circle><path d="m13.5 16.5 2 2"></path></svg>
+              </span>
+              <span class="cta-copy">
+                <strong id="beginBtnTitle">Begin Investigation</strong>
+                <small id="beginBtnSub">Open Case #001 Field Workspace</small>
+              </span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </button>
+            <button class="btn btn-quiet btn-lg" id="howBtn" type="button">
+              <span>Case Briefing &amp; Guide</span>
+            </button>
+          </div>
+
+          <div class="home-telemetry" aria-label="Investigation telemetry">
+            <div class="telemetry-header">
+              <span class="telemetry-label">INVESTIGATION PROGRESS</span>
+              <span class="telemetry-pct" id="homeProgressPct">0% COMPLETE</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeProgressBarWrap">
+              <div class="progress-fill" id="homeProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="hero-meta">
+              <div class="meta-box">
+                <strong id="homeEvidenceStat">0 / 8</strong>
+                <span>EVIDENCE DISCOVERED</span>
+              </div>
+              <div class="meta-box">
+                <strong id="homeSuspectStat">0 / 6</strong>
+                <span>SUSPECTS INTERVIEWED</span>
+              </div>
+              <div class="meta-box">
+                <strong id="homeStatusStat" class="status-badge-text">OPEN</strong>
+                <span>CASE STATUS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="case-feature-stack" aria-label="Active Case Dossier">
+          <div class="dossier-tab">FILE NO. 001 // NVIT-EXAM-DEPT</div>
+          <div class="case-feature">
+            <div class="dossier-clip" aria-hidden="true"></div>
+            <div class="feature-top">
+              <span class="case-label">RESTRICTED DOSSIER · FORM NVIT-01</span>
+              <span class="difficulty"><span class="diff-dot" aria-hidden="true"></span> MODERATE</span>
+            </div>
+
+            <div class="case-art">
+              <div class="case-art-grid" aria-hidden="true"></div>
+              <div class="case-blueprint-mini" aria-hidden="true">
+                <svg viewBox="0 0 260 120" fill="none">
+                  <rect x="20" y="18" width="90" height="84" stroke="rgba(214,181,109,0.28)" stroke-width="1"/>
+                  <rect x="128" y="18" width="112" height="52" stroke="rgba(166,174,192,0.2)" stroke-width="1"/>
+                  <path d="M65 60 L184 44" stroke="rgba(214,181,109,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <circle cx="65" cy="60" r="3.5" fill="#D6B56D"/>
+                  <circle cx="184" cy="44" r="3.5" fill="#62B58F"/>
+                </svg>
+              </div>
+              <div class="file-stamp">CONFIDENTIAL</div>
+              <div class="dossier-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+                  <polyline points="28 6 28 16 38 16"></polyline>
+                  <line x1="18" y1="24" x2="30" y2="24"></line>
+                  <line x1="18" y1="30" x2="26" y2="30"></line>
+                  <circle cx="31" cy="33" r="4"></circle>
+                </svg>
+              </div>
+              <div class="art-caption">EXAMINATION<br>DEPARTMENT</div>
+              <div class="art-number">REF · EX-04 / 18:30–19:30</div>
+            </div>
+
+            <div class="feature-content">
+              <div class="eyebrow">ACTIVE INVESTIGATION DOSSIER</div>
+              <h2>The Missing Examination Paper</h2>
+              <p class="case-location-line">North Valley Institute of Technology · 09 December 2026</p>
+              <div class="dossier-ledger">
+                <div class="ledger-row"><span>INCIDENT</span><b>Confidential Paper Missing</b></div>
+                <div class="ledger-row"><span>PRIMARY SECTOR</span><b>Examination Office</b></div>
+                <div class="ledger-row"><span>KEY WINDOW</span><b>6:30 PM – 7:30 PM</b></div>
+              </div>
+              <div class="feature-metrics">
+                <div><span>CAMPUS SECTORS</span><b>8 Locations</b></div>
+                <div><span>PERSONS OF INTEREST</span><b>6 Profiles</b></div>
+              </div>
+              <div class="feature-bottom">
+                <span>ESTIMATED TIME <b>10–15 min</b></span>
+                <span>CLEARANCE <b class="open-text" id="homeDossierStatus">ACTIVE</b></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Case Briefing Preview & Recent Activity Investigation Room Grid -->
+      <div class="room-panels-grid">
+        <article class="panel briefing-preview-panel" aria-labelledby="briefingPreviewTitle">
+          <div class="panel-heading compact">
+            <div>
+              <span class="eyebrow">CASE BRIEFING PREVIEW</span>
+              <h2 id="briefingPreviewTitle">Incident summary &amp; initial leads</h2>
+            </div>
+            <span class="pill-counter subtle">6:30 PM – 7:30 PM</span>
+          </div>
+          <p class="briefing-summary">
+            An upcoming semester examination paper disappeared from the Examination Office after evening classes concluded.
+            Six staff, faculty, and student personnel were on campus during the window. Compare their stated departure times
+            against access-card, printer, CCTV, and gate exit logs to expose the contradiction.
+          </p>
+          <div class="briefing-facts">
+            <div class="briefing-fact">
+              <span>SCENE</span>
+              <b>Examination Office &amp; Records</b>
+            </div>
+            <div class="briefing-fact">
+              <span>OBJECTIVE</span>
+              <b>Suspect, Motive &amp; Proof</b>
+            </div>
+            <div class="briefing-fact">
+              <span>MAX SCORE</span>
+              <b>100 Investigation Pts</b>
+            </div>
+          </div>
+          <div class="briefing-footer">
+            <button class="text-btn" data-go="suspects" type="button">Inspect Suspect Roster ↗</button>
+            <button class="text-btn" data-go="board" type="button">Open Case Board ↗</button>
+          </div>
+        </article>
+
+        <aside class="panel activity-panel" aria-labelledby="recentActivityTitle">
+          <div class="panel-heading compact">
+            <div>
+              <span class="eyebrow">INVESTIGATION LOG</span>
+              <h2 id="recentActivityTitle">Recent activity</h2>
+            </div>
+            <button class="text-btn" data-go="evidence" type="button">Evidence Files ↗</button>
+          </div>
+          <div id="homeRecentActivity" class="activity-list">
+            <div class="empty-state">Investigation room initialized.<br>Inspect a campus location or interview a suspect to log your first discovery.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">INVESTIGATIVE PROTOCOL</div>
+          <h2>How the investigation works</h2>
+        </div>
+        <p>Follow the chain of evidence from field discovery to final deduction.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">01 / EXPLORE</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+          </div>
+          <h3>Search the campus</h3>
+          <p>Inspect eight campus locations to uncover access registers, digital logs, witness accounts, and physical traces.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">02 / QUESTION</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+          </div>
+          <h3>Interview suspects</h3>
+          <p>Open six personnel dossiers, review their recorded alibis, and note exact departure times and claims.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">03 / CONNECT</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            </div>
+          </div>
+          <h3>Analyze the Case Board</h3>
+          <p>Reconstruct the chronological timeline and cross-reference independent records against suspect statements.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">04 / DEDUCE</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+          </div>
+          <h3>File final report</h3>
+          <p>Identify the culprit, motive, and strongest supporting evidence to earn up to 100 investigation points.</p>
+        </article>
+      </div>
+
+      <div class="disclaimer">
+        FICTIONAL TRAINING CASE · All names, records, and events are created exclusively for this academic Web Technology project.
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: INVESTIGATION WORKSPACE ==================== -->
+    <section class="view" id="investigation" aria-labelledby="investigationTitle">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">CASE 001 / FIELD INVESTIGATION</div>
+          <h1 id="investigationTitle">The Missing Examination Paper</h1>
+          <p>Inspect each campus sector to uncover official logs, digital records, witness notes, and physical traces.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="btn btn-primary" data-go="final" type="button">
+            <span>Make a Deduction</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel briefing-strip">
+        <div class="briefing-copy">
+          <span class="eyebrow">CASE BRIEFING</span>
+          <p>An upcoming semester examination paper went missing from the Examination Office between 6:30 PM and 7:30 PM. Search all 8 campus locations to secure the full evidence chain.</p>
+        </div>
+        <div class="briefing-progress">
+          <div class="telemetry-header">
+            <span class="telemetry-label">FIELD COVERAGE</span>
+            <span class="telemetry-pct" id="invProgressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="invProgressBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span>CASE SCORE</span>
+          <strong id="scoreValue">0</strong>
+          <small>Points earned in field</small>
+        </div>
+        <div class="stat-card">
+          <span>CLUES COLLECTED</span>
+          <strong id="clueValue">0 <i>/ 8</i></strong>
+          <small>Evidence records secured</small>
+        </div>
+        <div class="stat-card">
+          <span>INTERVIEWS</span>
+          <strong id="interviewValue">0 <i>/ 6</i></strong>
+          <small>Statements reviewed</small>
+        </div>
+        <div class="stat-card">
+          <span>CASE STATUS</span>
+          <strong class="status-open" id="caseStatusBadge">OPEN</strong>
+          <small id="progressText">Investigation in progress</small>
+        </div>
+      </div>
+
+      <div class="panel campus-map-panel" aria-labelledby="campusMapTitle">
+        <div class="panel-heading map-heading">
+          <div>
+            <span class="eyebrow">CAMPUS FLOORPLAN &amp; SECTOR MAP</span>
+            <h2 id="campusMapTitle">North Valley Institute — Investigation Map</h2>
+          </div>
+          <div class="map-legend" aria-label="Map status legend">
+            <span class="legend-item"><i class="legend-dot is-unexplored"></i> Unlocked (0/1)</span>
+            <span class="legend-item"><i class="legend-dot is-searched"></i> Investigated (1/1)</span>
+            <span class="legend-item"><i class="legend-dot is-locked"></i> Restricted (Locked)</span>
+          </div>
+        </div>
+
+        <div class="campus-map-stage">
+          <svg class="campus-map-svg" viewBox="0 0 960 360" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="mapGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" stroke="rgba(166, 174, 192, 0.06)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="960" height="360" rx="12" fill="#0D1426"/>
+            <rect width="960" height="360" rx="12" fill="url(#mapGrid)"/>
+
+            <!-- Restricted Examination Wing Zone -->
+            <rect x="34" y="20" width="446" height="198" rx="10" fill="rgba(214, 181, 109, 0.035)" stroke="rgba(214, 181, 109, 0.25)" stroke-dasharray="5 4"/>
+            <text x="50" y="39" fill="rgba(214, 181, 109, 0.65)" font-family="monospace" font-size="10" letter-spacing="1.6">EXAMINATION WING · RESTRICTED ACCESS</text>
+
+            <!-- Academic & Lab Wing -->
+            <rect x="515" y="20" width="411" height="198" rx="10" fill="rgba(166, 174, 192, 0.025)" stroke="rgba(166, 174, 192, 0.16)"/>
+            <text x="532" y="39" fill="rgba(166, 174, 192, 0.5)" font-family="monospace" font-size="10" letter-spacing="1.6">ACADEMIC &amp; FACULTY BLOCK</text>
+
+            <!-- Campus Gate & Commons -->
+            <rect x="34" y="232" width="892" height="110" rx="10" fill="rgba(166, 174, 192, 0.02)" stroke="rgba(166, 174, 192, 0.14)"/>
+            <text x="50" y="250" fill="rgba(166, 174, 192, 0.5)" font-family="monospace" font-size="10" letter-spacing="1.6">MAIN CORRIDOR · ENTRANCE &amp; COMMONS</text>
+
+            <!-- Campus Walkways / Sightlines -->
+            <path d="M 155 140 L 295 140 L 405 140" stroke="rgba(214, 181, 109, 0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M 155 140 L 155 288 L 480 288 L 795 288" stroke="rgba(166, 174, 192, 0.18)" stroke-width="1.4"/>
+            <path d="M 480 288 L 620 140 L 810 140" stroke="rgba(166, 174, 192, 0.18)" stroke-width="1.4"/>
+            <path d="M 480 288 L 480 218" stroke="rgba(166, 174, 192, 0.15)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+            <!-- Compass Rose -->
+            <g transform="translate(902, 290)" opacity="0.55">
+              <circle cx="0" cy="0" r="18" stroke="rgba(214, 181, 109, 0.45)" stroke-width="1"/>
+              <path d="M0 -14 L3 -3 L0 -6 L-3 -3 Z" fill="#D6B56D"/>
+              <text x="-3.5" y="12" fill="#A6AEC0" font-family="monospace" font-size="8">N</text>
+            </g>
+          </svg>
+          <div class="campus-map-nodes" id="campusMapNodes" role="group" aria-label="Interactive campus map locations"></div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="panel locations-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">CAMPUS DIRECTORY</span>
+              <h2>Campus locations</h2>
+            </div>
+            <span class="pill-counter subtle" id="locationCount">0 / 8 searched</span>
+          </div>
+          <div class="location-grid" id="locationGrid"></div>
+        </div>
+
+        <aside class="panel latest-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">FIELD LOG</span>
+              <h2>Latest discoveries</h2>
+            </div>
+            <button class="text-btn" data-go="evidence" type="button">Open Evidence Files ↗</button>
+          </div>
+          <div id="latestEvidence" class="latest-list">
+            <div class="empty-state">No new discoveries yet.<br>Start by searching a campus location.</div>
+          </div>
+          <div class="case-tip">
+            <span>INVESTIGATOR'S TIP</span>
+            <p>Do not rely on a single statement. Verify claimed departure times against independent access and exit registers.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUSPECTS ==================== -->
+    <section class="view" id="suspects" aria-labelledby="suspectsTitle">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">CASE 001 / PERSONS OF INTEREST</div>
+          <h1 id="suspectsTitle">Suspect <em>case files.</em></h1>
+          <p>Inspect each individual's dossier, examine their recorded alibi, and compare statements against discovered records.</p>
+        </div>
+        <div class="pill-counter" id="suspectInterviewCount">0 / 6 INTERVIEWED</div>
+      </div>
+
+      <div class="suspect-grid" id="suspectGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: EVIDENCE FILES ==================== -->
+    <section class="view" id="evidence" aria-labelledby="evidenceTitle">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">CASE 001 / SECURED MATERIAL</div>
+          <h1 id="evidenceTitle">Official <em>evidence files.</em></h1>
+          <p>Every secured record, witness statement, digital log, and physical trace is archived here for inspection.</p>
+        </div>
+        <div class="pill-counter" id="evidenceCountLabel">0 CLUES SECURED</div>
+      </div>
+
+      <div class="evidence-layout">
+        <div class="panel evidence-main">
+          <div class="panel-heading evidence-toolbar">
+            <div>
+              <span class="eyebrow">COLLECTED RECORDS</span>
+              <h2>Evidence inventory</h2>
+            </div>
+            <div class="evidence-controls">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <input id="evidenceSearch" class="search-input" type="search" placeholder="Search clues, locations..." aria-label="Search evidence">
+              </div>
+              <select id="evidenceFilter" class="filter-select" aria-label="Filter evidence">
+                <option value="all">All categories</option>
+                <option value="record">Official records</option>
+                <option value="witness">Witness accounts</option>
+                <option value="digital">Digital records</option>
+                <option value="physical">Physical traces</option>
+              </select>
+            </div>
+          </div>
+          <div id="evidenceGrid" class="evidence-grid">
+            <div class="empty-state">Your evidence inventory is empty.</div>
+          </div>
+        </div>
+
+        <aside class="panel note-panel">
+          <div class="panel-heading compact">
+            <div>
+              <span class="eyebrow">INVESTIGATION NOTES</span>
+              <h2>Detective's notepad</h2>
+            </div>
+          </div>
+          <p>Document contradictions, timestamps, and connections as you examine the evidence.</p>
+          <label for="notesArea">PRIVATE CASE NOTES</label>
+          <textarea id="notesArea" placeholder="Example: Compare the access-card register timestamp (7:09 PM) with each suspect's stated departure time..."></textarea>
+          <div class="note-footer">
+            <div class="note-status" id="noteStatus">Notes save automatically in this browser.</div>
+            <span class="note-chars" id="noteChars">0 chars</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CASE BOARD ==================== -->
+    <section class="view" id="board" aria-labelledby="boardTitle">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">CASE 001 / ANALYSIS ROOM</div>
+          <h1 id="boardTitle">Investigation <em>case board.</em></h1>
+          <p>Pin evidence cards to suspect dossiers, record contradictions or alibi links, inspect the timeline, and log your own deductions.</p>
+        </div>
+        <button class="btn btn-primary" data-go="final" type="button">
+          <span>Proceed to Deduction</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+
+      <!-- Interactive Detective Relationship Pinboard -->
+      <div class="panel board-matrix-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">DETECTIVE PINBOARD</span>
+            <h2>Evidence &amp; suspect relationship board</h2>
+          </div>
+          <span class="pill-counter subtle" id="boardLinkCount">0 PINNED CONNECTIONS</span>
+        </div>
+
+        <!-- Selection & Connection Composer Bar -->
+        <div class="board-composer-bar" id="boardSelectionBar" aria-live="polite">
+          <div class="composer-status" id="composerStatus">
+            <span class="composer-step-badge">STEP 1</span>
+            <span>Select any <b>two cards</b> below (evidence or suspect) to pin a relationship string between them.</span>
+          </div>
+          <div class="composer-actions" id="composerActions" hidden>
+            <select id="connRelation" class="filter-select" aria-label="Relationship type">
+              <option value="contradicts">Contradicts Alibi</option>
+              <option value="supports">Supports Alibi</option>
+              <option value="links">Links Access / Location</option>
+              <option value="corroborates">Corroborates Evidence</option>
+            </select>
+            <input id="connNoteInput" class="search-input composer-note-input" type="text" maxlength="140" placeholder="Optional reasoning note (e.g., 7:09 PM conflicts with 6:50 PM)...">
+            <button class="btn btn-primary" id="saveConnBtn" type="button">Pin Connection</button>
+            <button class="btn btn-quiet" id="cancelConnBtn" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Two-Column Pinboard with SVG Strings -->
+        <div class="pinboard-canvas" id="pinboardCanvas">
+          <svg class="board-wires-svg" id="boardWiresSvg" aria-hidden="true"></svg>
+          <div class="pinboard-column">
+            <div class="pinboard-col-head">
+              <span class="eyebrow">COLLECTED EVIDENCE</span>
+              <span class="small-count" id="boardEvidenceCount">0 / 8</span>
+            </div>
+            <div class="pinboard-cards" id="boardEvidenceCol"></div>
+          </div>
+          <div class="pinboard-column">
+            <div class="pinboard-col-head">
+              <span class="eyebrow">PERSONS OF INTEREST</span>
+              <span class="small-count" id="boardSuspectCount">0 / 6 INTERVIEWED</span>
+            </div>
+            <div class="pinboard-cards" id="boardSuspectCol"></div>
+          </div>
+        </div>
+
+        <!-- Recorded Connections & Verification Ledger -->
+        <div class="connections-ledger-wrap">
+          <div class="pinboard-col-head">
+            <span class="eyebrow">RECORDED CONNECTIONS &amp; CROSS-CHECK</span>
+            <span class="small-count">CLICK VERIFY TO CHECK AGAINST CASE DATA</span>
+          </div>
+          <div id="connectionBoard" class="connection-board">
+            <div class="empty-state">No pinned connections yet. Select two cards on the board above to record a connection.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chronological Timeline + Player Deductions -->
+      <div class="board-grid">
+        <div class="panel board-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">CASE TIMELINE</span>
+              <h2>Chronological reconstruction</h2>
+            </div>
+            <span class="small-count">CHRONOLOGICAL ORDER</span>
+          </div>
+          <div id="timeline" class="timeline">
+            <div class="empty-state">Collect evidence to reconstruct the timeline.</div>
+          </div>
+        </div>
+
+        <aside class="panel theory-panel">
+          <span class="eyebrow">INVESTIGATOR DEDUCTIONS</span>
+          <h2>Record your deductions</h2>
+          <p>Log hypotheses as you connect records and alibis. Your deductions save automatically in this browser.</p>
+
+          <form id="deductionForm" class="deduction-form">
+            <label for="deductionSuspect">SUBJECT / FOCUS</label>
+            <select id="deductionSuspect">
+              <option value="general">General Case Theory</option>
+            </select>
+            <label for="deductionInput">DEDUCTION NOTE</label>
+            <textarea id="deductionInput" rows="3" placeholder="Example: Priya Arora's card EX-04 (7:09 PM) and exit register (7:26 PM) disprove her alibi..."></textarea>
+            <button class="btn btn-secondary full" type="submit">Add Deduction to Board +</button>
+          </form>
+
+          <div class="deductions-list" id="deductionsList"></div>
+
+          <div class="board-notes-preview">
+            <span class="eyebrow">FIELD NOTEPAD SNAPSHOT</span>
+            <p id="boardNotesPreview">No private notes recorded yet. Add observations in Evidence Files.</p>
+          </div>
+          <button class="btn btn-primary full" data-go="final" type="button">Submit Final Theory ↗</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: FINAL REPORT ==================== -->
+    <section class="view" id="final" aria-labelledby="finalTitle">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">CASE 001 / OFFICIAL SUBMISSION</div>
+          <h1 id="finalTitle">Final investigation <em>report.</em></h1>
+          <p>Review your findings and submit your formal deduction. Your score reflects both field thoroughness and analytical accuracy.</p>
+        </div>
+        <div class="pill-counter" id="finalStatusPill">READY FOR FILING</div>
+      </div>
+
+      <div class="final-layout">
+        <div class="panel final-form">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">INVESTIGATOR'S CONCLUSION</span>
+              <h2>Official deduction form</h2>
+            </div>
+            <span class="small-count" id="readinessBadge">0 / 8 clues · 0 / 6 interviews</span>
+          </div>
+
+          <div class="precheck-banner">
+            <strong>Before you submit:</strong> Ensure you have reviewed all relevant records and interviews. You need at least 20 characters of reasoning (60+ characters for full reasoning credit).
+          </div>
+
+          <form id="finalForm" novalidate>
+            <div class="form-field">
+              <label for="suspectAnswer">1. Select the person responsible</label>
+              <select id="suspectAnswer" required>
+                <option value="">Choose a suspect</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="motiveAnswer">2. Identify the motive</label>
+              <select id="motiveAnswer" required>
+                <option value="">Choose a motive</option>
+                <option value="leak">To share the examination paper with an outside contact for personal benefit</option>
+                <option value="revenge">To take revenge on a faculty member</option>
+                <option value="prank">To play a harmless prank</option>
+                <option value="theft">To steal office equipment</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="proofAnswer">3. Select the strongest supporting evidence</label>
+              <select id="proofAnswer" required>
+                <option value="">Choose evidence</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <div class="label-row">
+                <label for="explanation">4. Explain your reasoning</label>
+                <span class="char-counter" id="explanationCounter">0 / 60 chars recommended</span>
+              </div>
+              <textarea id="explanation" rows="4" placeholder="Explain how the independent records contradict the suspect's alibi and support your conclusion (minimum 20 characters)..." required></textarea>
+            </div>
+            <button class="btn btn-primary full btn-lg" type="submit">
+              <span>Submit Investigation Report</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <p class="form-hint">Evaluated locally in your browser. No external data is transmitted.</p>
+          </form>
+        </div>
+
+        <aside class="panel rules-panel">
+          <span class="eyebrow">SCORING RUBRIC</span>
+          <h2>How your work is evaluated</h2>
+          <div class="score-rule"><span>Evidence collection</span><b>40 pts max</b></div>
+          <div class="score-rule"><span>Interviews completed</span><b>15 pts max</b></div>
+          <div class="score-rule"><span>Correct suspect</span><b>20 pts</b></div>
+          <div class="score-rule"><span>Correct motive</span><b>10 pts</b></div>
+          <div class="score-rule"><span>Supporting proof</span><b>10 pts</b></div>
+          <div class="score-rule"><span>Reasoned explanation</span><b>5 pts</b></div>
+          <div class="score-total">
+            <span>MAXIMUM SCORE</span>
+            <strong>100</strong>
+          </div>
+          <div class="case-tip">
+            <span>EVALUATION STANDARD</span>
+            <p>A decisive deduction pairs a direct contradiction with multiple independent logs rather than guesswork.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="panel result-panel" id="resultPanel" hidden aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 CAMPUS MYSTERY · CASE #001</span>
+    <span>ACADEMIC WEB TECHNOLOGY PROJECT · FICTIONAL INVESTIGATION</span>
+    <button id="resetBtn" class="reset-btn" type="button">Reset demo progress</button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-top">
+      <span class="eyebrow" id="dialogEyebrow">CASE DETAIL</span>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Close dialog">×</button>
+    </div>
+    <h2 id="dialogTitle"></h2>
+    <div id="dialogBody" class="dialog-body"></div>
+    <div class="dialog-actions" id="dialogActions"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
